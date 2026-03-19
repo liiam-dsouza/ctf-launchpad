@@ -1,0 +1,23 @@
+version: "3.8"
+
+services:
+  kali:
+    build: .
+    container_name: kali-ctf
+    stdin_open: true
+    tty: true
+    hostname: kali
+
+    volumes:
+      - kali-data:/root
+      - ./shared:/shared
+
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+
+    security_opt:
+      - seccomp:unconfined
+
+volumes:
+  kali-data:
